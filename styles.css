@@ -317,9 +317,10 @@ body.page-marble {
   background: transparent;
 }
 .card {
-  /* Inner pages: content boxes are 65% opaque so the marble behind
-     them shows through a little. Homepage has no .card elements. */
-  background: rgba(255, 255, 255, 0.65);
+  /* Inner pages: content boxes are solid white (100%), like the Contact
+     page's form card. The top banner stays 65% (see .page-marble .topbar).
+     Homepage has no .card elements. */
+  background: #ffffff;
   border-radius: 6px;
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
   padding: 28px 30px;
