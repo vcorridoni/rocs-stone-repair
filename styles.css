@@ -317,7 +317,9 @@ body.page-marble {
   background: transparent;
 }
 .card {
-  background: rgba(255, 255, 255, 0.95);
+  /* Inner pages: content boxes are 65% opaque so the marble behind
+     them shows through a little. Homepage has no .card elements. */
+  background: rgba(255, 255, 255, 0.65);
   border-radius: 6px;
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
   padding: 28px 30px;
