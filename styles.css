@@ -298,8 +298,9 @@ body.page-marble .topbar {
 
 /* ---------- Inner pages: full-page marble ---------- */
 body.page-marble {
-  background: url('assets/carrara-marble.png') center top / cover no-repeat fixed, #f2f2f2;
-  background-attachment: fixed;
+  /* Inner pages: the marble scrolls with the page — the staying-put
+     (fixed) effect is only on the Home Page, per Vinny. */
+  background: url('assets/carrara-marble.png') center top / cover no-repeat, #f2f2f2;
 }
 .page-wrap {
   max-width: 1100px;
@@ -488,6 +489,18 @@ body.page-marble {
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
+  /* Phones ignore background-attachment: fixed, so the marble would scroll
+     with the page. Use a fixed layer instead, so the marble stays put and
+     the content slides over it — the same effect as desktop. */
+  body.page-home { background: #f4f4f4; }
+  body.page-home::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('assets/luigi-marble-background.png') center top / cover no-repeat;
+  }
   .topbar { padding: 10px 14px; gap: 10px; }
   .topbar .site-title { font-size: 21px; }
   .topbar-logo, .topbar-logo img { height: 42px; }
