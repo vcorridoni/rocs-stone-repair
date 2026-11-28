@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Roc's Stone Repair</title>
+<meta name="description" content="Contact Roc's Stone Repair — call or email for a free estimate.">
+<link rel="icon" href="assets/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-marble">
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-brand">
+      <a class="topbar-logo" href="index.html"><img src="assets/logo.png" alt="Roc's Stone Repair logo"></a>
+      <span class="site-title"><a href="index.html">Roc's Stone Repair</a></span>
+    </div>
+  </div>
+  <nav class="mainnav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+<div class="page-actions btn-row" role="group" aria-label="Contact">
+  <a class="btn" href="tel:+16083975412">Call Now</a>
+  <a class="btn" href="mailto:rocsrestoration@gmail.com">Email Us</a>
+</div>
+
+
+<main class="page-wrap">
+  <h1 class="page-title">Contact</h1>
+
+
+  <section class="card form-card">
+    <h2>Get a Free Estimate!</h2>
+    <p class="form-sub">Fill out this quick form and we will get back with you by phone as soon as possible!</p>
+    <form class="estimate-form" id="estimate-form" action="https://docs.google.com/forms/d/e/1FAIpQLSclaPYcOQfC2XOaIyEZ8fRZccFob08Y08ET8NXbTp7lZ-DpfQ/formResponse" method="POST" target="estimate-iframe">
+      <div class="field">
+        <label for="est-name">Name <span class="required" aria-hidden="true">*</span></label>
+        <input type="text" id="est-name" name="entry.1633920210" placeholder="Your answer" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="est-email">Email <span class="required" aria-hidden="true">*</span></label>
+        <input type="email" id="est-email" name="entry.227649005" placeholder="Your email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="est-phone">Phone number <span class="required" aria-hidden="true">*</span></label>
+        <input type="tel" id="est-phone" name="entry.1770822543" placeholder="Your answer" required autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="est-message">Message</label>
+        <textarea id="est-message" name="entry.1846923513" placeholder="Your answer" rows="4"></textarea>
+      </div>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+    <div id="estimate-confirmation" class="form-confirmation" hidden>
+      <p>Thanks for reaching out to Roc's Stone Repairs! We've received your request and will be in touch shortly to talk through your project and set up your free estimate. If you'd rather talk right away, call us at <a href="tel:+16083975412">(608) 397-5412</a>.</p>
+    </div>
+    <iframe name="estimate-iframe" style="display:none;" title="Form submission"></iframe>
+  </section>
+
+  <section class="card contact-card">
+    <h2>Contact Info</h2>
+    <p class="contact-line">Phone Number: <a href="tel:+16083975412">(608)-397-5412</a></p>
+    <p class="contact-line">Email: <a href="mailto:rocsrestoration@gmail.com">rocsrestoration@gmail.com</a></p>
+    <div class="btn-row">
+      <a class="btn" href="tel:+16083975412">Call Now</a>
+      <a class="btn" href="mailto:rocsrestoration@gmail.com">Email Us</a>
+      <a class="btn" href="sms:6083975412">Text Us Photos</a>
+    </div>
+    <img src="assets/contact-icon.png" alt="Phone and email">
+  </section>
+</main>
+
+<footer class="footer">
+  <p>📞 <a href="tel:+16083975412">(608)-397-5412</a><span class="sep">|</span>✉️ <a href="mailto:rocsrestoration@gmail.com">rocsrestoration@gmail.com</a></p>
+  <p class="footer-name">Roc's Stone Repairs</p>
+  <p class="footer-tagline">Proudly serving the Greater Philadelphia area</p>
+  <p class="footer-social"><a href="https://www.instagram.com/rocsstonerepair/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a><a href="https://www.thumbtack.com/pa/pottstown/granite-countertop-repair/rocs-stone-repairs/service/532564803337478150" target="_blank" rel="noopener"><img src="assets/thumbtack.png" alt="" width="20" height="20"> Thumbtack</a></p>
+  <p class="footer-copy">&copy; 2026 Roc's Stone Repairs</p>
+</footer>
+
+<script>
+document.getElementById('estimate-form').addEventListener('submit', function () {
+  this.style.display = 'none';
+  document.getElementById('estimate-confirmation').hidden = false;
+});
+</script>
+
+</body>
+</html>
