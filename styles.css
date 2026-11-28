@@ -263,6 +263,23 @@ body.page-marble .topbar {
   height: 76px;
   margin: 0 auto 14px;
 }
+/* The four icons have different amounts of padding inside their image
+   files, so the same box size draws them at different visible sizes.
+   These are tuned so every icon's visible drawing matches the
+   checkmark's height (72px on screen). The pin stays narrow — that's
+   its shape — but its height matches the rest. */
+.reason img.icon-dollar {
+  width: 74px;
+  height: 74px;
+}
+.reason img.icon-pin {
+  width: 78px;
+  height: 78px;
+}
+.reason img.icon-clock {
+  width: 74px;
+  height: 74px;
+}
 .reason h3 { font-size: 20px; text-transform: none; }
 .reason p { color: var(--muted); font-size: 16px; margin: 0; }
 
@@ -542,4 +559,9 @@ body.page-marble {
   .page-wrap { padding: 28px 14px 48px; }
   .page-title { padding: 12px 26px; }
   .review-photos img { height: 170px; }
+  /* Footer contact stacks on phones: phone on its own line, email (with
+     its envelope) on the next. The | divider is hidden on phones, since
+     there's nothing to separate on one line anymore. */
+  .footer .sep { display: none; }
+  .footer-email { display: block; margin-top: 6px; }
 }
