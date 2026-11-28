@@ -99,16 +99,17 @@ body.page-home .topbar {
 .btn-lg { font-size: 20px; padding: 16px 34px; }
 
 .page-actions {
-  /* Inner pages: Call/Email buttons sit below the white top banner,
+  /* Inner pages: Call/Email buttons sit below the (transparent) header,
      directly on the marble — no white box behind them. */
   display: flex;
   gap: 12px;
   padding: 18px 24px 0;
 }
 body.page-marble .topbar {
-  /* Inner pages: the white top banner is 65% opaque, so the marble
-     behind it shows through a little. */
-  background: rgba(255, 255, 255, 0.65);
+  /* Inner pages: no white banner — the header is transparent like the
+     Home Page, so the marble shows through fully. */
+  background: transparent;
+  border-bottom: none;
 }
 .menu-toggle {
   display: none;
