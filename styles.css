@@ -514,10 +514,11 @@ body.page-marble {
     gap: 0;
     margin-left: 0;
     padding-top: 0;
-    /* Links sit on the right side of the menu, over a transparent
-       background so the marble shows through. */
+    /* Links sit on the right side of the menu, over a 50% white
+       background — the middle ground between solid white and fully
+       transparent, so the marble shows through faintly. */
     align-items: flex-end;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.5);
     border-top: 1px solid rgba(0, 0, 0, 0.15);
   }
   .mainnav.open a { font-size: 17px; padding: 13px 4px; text-align: right; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
