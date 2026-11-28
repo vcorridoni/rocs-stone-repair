@@ -514,11 +514,13 @@ body.page-marble {
     gap: 0;
     margin-left: 0;
     padding-top: 0;
-    align-items: stretch;
-    background: #ffffff;
-    border-top: 1px solid #e6e6e6;
+    /* Links sit on the right side of the menu, over a transparent
+       background so the marble shows through. */
+    align-items: flex-end;
+    background: transparent;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
   }
-  .mainnav.open a { font-size: 17px; padding: 13px 4px; border-bottom: 1px solid #eeeeee; }
+  .mainnav.open a { font-size: 17px; padding: 13px 4px; text-align: right; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
   .mainnav.open a:last-child { border-bottom: none; }
   .btn { font-size: 15px; padding: 11px 18px; }
   .btn-lg { font-size: 18px; padding: 14px 26px; }
