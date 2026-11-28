@@ -105,6 +105,33 @@ body.page-home .topbar {
   gap: 12px;
   padding: 18px 24px 0;
 }
+body.page-marble .topbar {
+  /* Inner pages: the white top banner is 65% opaque, so the marble
+     behind it shows through a little. */
+  background: rgba(255, 255, 255, 0.65);
+}
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  flex-direction: column;
+  gap: 5px;
+  align-self: flex-start;
+}
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #111111;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 .mainnav {
   margin-left: auto;
   display: flex;
@@ -461,13 +488,27 @@ body.page-marble {
   .topbar { padding: 10px 14px; gap: 10px; }
   .topbar .site-title { font-size: 21px; }
   .topbar-logo, .topbar-logo img { height: 42px; }
-  .mainnav { margin-left: 0; gap: 14px; }
-  .mainnav a { font-size: 16px; }
+  .menu-toggle { display: flex; order: 1; }
+  .mainnav { display: none; }
+  .mainnav.open {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    order: 2;
+    gap: 0;
+    margin-left: 0;
+    padding-top: 0;
+    align-items: stretch;
+    background: #ffffff;
+    border-top: 1px solid #e6e6e6;
+  }
+  .mainnav.open a { font-size: 17px; padding: 13px 4px; border-bottom: 1px solid #eeeeee; }
+  .mainnav.open a:last-child { border-bottom: none; }
   .btn { font-size: 15px; padding: 11px 18px; }
   .btn-lg { font-size: 18px; padding: 14px 26px; }
-  .hero { padding: 30px 14px 36px; }
-  .hero-inner { gap: 26px; }
-  .hero-logo img { width: min(360px, 92%); }
+  .hero { padding: 12px 14px 36px; }
+  .hero-inner { gap: 22px; }
+  .hero-logo img { width: min(400px, 96%); }
   .quote-box { padding: 22px 16px 26px; }
   .touch-banner { padding: 38px 16px 42px; }
   .reasons { padding: 40px 16px 48px; }
