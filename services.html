@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body class="page-marble">
 
@@ -91,16 +91,31 @@
   <section class="card">
     <h2>Sink Repair &amp; Cut-Out Modification</h2>
     <p>From cracked edges to chipped corners and worn-down seams, we repair sink cut-outs back to solid, seamless condition — no need to replace the whole countertop. Need a new sink installed or an existing cut-out resized instead? We handle precise modifications so your new fixture fits cleanly and securely.</p>
-    <div class="before-after">
-      <figure><img src="assets/svc-sink-before.jpg" alt="Cracked sink rail before repair"><figcaption>Before</figcaption></figure>
-      <figure><img src="assets/svc-sink-after.jpg" alt="Sink rail after repair"><figcaption>After</figcaption></figure>
+    <p>Drag the slider to see the cracked sink rail repaired to look like new.</p>
+    <div class="ba-slider ba-slider--services ba-slider--portrait">
+      <img class="ba-after" src="assets/svc-sink-slider-after.jpg" alt="Sink rail after repair">
+      <div class="ba-before-wrap">
+        <img class="ba-before" src="assets/svc-sink-slider-before.jpg" alt="Cracked sink rail before repair">
+      </div>
+      <div class="ba-handle"><span>&#8249; &#8250;</span></div>
+      <span class="ba-label ba-label-before">Before</span>
+      <span class="ba-label ba-label-after">After</span>
     </div>
   </section>
 
   <section class="card">
     <h2>Countertops, Floors &amp; Showers</h2>
     <p>Whatever the surface, we handle stone repair and restoration throughout your home, including kitchens, bathrooms, floors, showers, and more.</p>
-    <figure><img src="assets/svc-surfaces.jpg" alt="Before and after of a faucet hole repair in a stone countertop"></figure>
+    <p>Drag the slider to see the faucet hole repaired.</p>
+    <div class="ba-slider ba-slider--services ba-slider--square">
+      <img class="ba-after" src="assets/svc-surfaces-slider-after.jpg" alt="Faucet hole after repair">
+      <div class="ba-before-wrap">
+        <img class="ba-before" src="assets/svc-surfaces-slider-before.jpg" alt="Faucet hole before repair">
+      </div>
+      <div class="ba-handle"><span>&#8249; &#8250;</span></div>
+      <span class="ba-label ba-label-before">Before</span>
+      <span class="ba-label ba-label-after">After</span>
+    </div>
   </section>
 
   <section class="card">
@@ -126,5 +141,36 @@
 </footer>
 
   <script src="assets/menu.js" defer></script>
+  <script>
+  (function () {
+    function initSlider(slider) {
+      var beforeWrap = slider.querySelector('.ba-before-wrap');
+      var beforeImg = slider.querySelector('.ba-before');
+      var handle = slider.querySelector('.ba-handle');
+      if (!beforeWrap || !beforeImg || !handle) return;
+      function sizeBefore() { beforeImg.style.width = slider.clientWidth + 'px'; }
+      sizeBefore();
+      window.addEventListener('resize', sizeBefore);
+      function setPos(clientX) {
+        var r = slider.getBoundingClientRect();
+        var pct = Math.max(2, Math.min(98, ((clientX - r.left) / r.width) * 100));
+        beforeWrap.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      }
+      slider.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        setPos(e.clientX);
+        var move = function (ev) { setPos(ev.clientX); };
+        var up = function () {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+      });
+    }
+    document.querySelectorAll('.ba-slider').forEach(initSlider);
+  })();
+  </script>
 </body>
 </html>

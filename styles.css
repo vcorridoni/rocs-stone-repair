@@ -815,6 +815,12 @@ body.page-marble {
 .ba-slider--gallery { max-width: none; height: 360px; }
 .ba-slider--gallery .ba-before-wrap img { height: 100%; object-fit: cover; }
 
+/* Services page sliders: size to each image's own aspect ratio so the full
+   before/after shows (no cropping), centered in the card. */
+.ba-slider--services { max-width: 560px; margin: 0 auto; }
+.ba-slider--services.ba-slider--portrait { aspect-ratio: 546 / 804; max-width: 480px; }
+.ba-slider--services.ba-slider--square { aspect-ratio: 465 / 494; }
+
 /* Star ratings on reviews */
 .review .stars {
   color: #c9a227;
