@@ -179,7 +179,7 @@ body.page-marble .topbar {
   background: transparent;
   border: 5px solid #111111;
   border-radius: 2px;
-  padding: 36px 36px 40px;
+  padding: 36px;
   text-align: center;
   width: 100%;
   max-width: 760px;
@@ -188,8 +188,11 @@ body.page-marble .topbar {
 .quote-box h1 {
   font-size: clamp(26px, 3.4vw, 42px);
   letter-spacing: 0.5px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
+/* Desktop shows the number; phones show the short heading (the floating
+   button carries the action there). */
+.quote-phone { display: none; }
 .quote-box .quote-sub {
   font-size: 18px;
   color: #333333;
@@ -546,7 +549,7 @@ body.page-marble {
   .hero { padding: 12px 14px 36px; }
   .hero-inner { gap: 22px; }
   .hero-logo img { width: min(400px, 96%); }
-  .quote-box { padding: 22px 16px 26px; }
+  .quote-box { padding: 22px 16px; }
   .touch-banner { padding: 38px 16px 42px; }
   .reasons { padding: 40px 16px 48px; }
   .reasons-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -721,6 +724,8 @@ body.page-marble {
     border-radius: 999px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   }
+  .quote-desktop { display: none; }
+  .quote-phone { display: block; }
   .footer { padding-bottom: 88px; }
 }
 
