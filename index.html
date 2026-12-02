@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body class="page-home">
 
@@ -43,6 +43,29 @@
       <div class="quote-box">
         <h1>Text Photos for a Fast Initial Price</h1>
         <a class="btn btn-lg" href="sms:6083975412">Text Us Photos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="how-inner">
+      <h2>How It Works</h2>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <h3>Text Us Photos</h3>
+          <p>Snap a few photos of the damage and text them to us.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <h3>Get Your Price</h3>
+          <p>We send you a fast initial price &mdash; no waiting around.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <h3>We Come Fix It</h3>
+          <p>We schedule a visit and restore your stone to look new.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -81,6 +104,23 @@
     </div>
   </section>
 
+  <section class="ba-section">
+    <div class="ba-inner">
+      <h2>See the Difference</h2>
+      <p class="intro">Drag the slider to see a marble seam repair — before and after.</p>
+      <div class="ba-slider" id="baSlider">
+        <img class="ba-after" src="assets/gal-ba-seam-after.jpg" alt="Marble countertop seam after repair">
+        <div class="ba-before-wrap" id="baBeforeWrap">
+          <img class="ba-before" src="assets/gal-ba-seam-before.jpg" alt="Marble countertop seam before repair">
+        </div>
+        <div class="ba-handle" id="baHandle"><span>&#8249; &#8250;</span></div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+      </div>
+      <p class="ba-caption">A marble seam, repaired to look like new. <a href="gallery.html">See more before &amp; afters &rarr;</a></p>
+    </div>
+  </section>
+
   <section class="reasons">
     <div class="reasons-inner">
       <h2>4 Reasons to Hire Us</h2>
@@ -109,6 +149,46 @@
       </div>
     </div>
   </section>
+
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <h2>What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;After 3 hrs the only problem I had was finding the repair. It was nearly invisible.&rdquo;</p>
+          <cite>&mdash; Bridgette C.</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;Luigi was an absolute pleasure to work with! He did a PHENOMENAL job.&rdquo;</p>
+          <cite>&mdash; Yolanda P.</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;They fixed my countertop on my island and it looks good as new!&rdquo;</p>
+          <cite>&mdash; Dana D.</cite>
+        </blockquote>
+      </div>
+      <p class="testimonials-more"><a href="reviews.html">Read all 10 reviews &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="areas">
+    <div class="areas-inner">
+      <h2>Areas We Serve</h2>
+      <p class="intro">Proudly serving homeowners across the Greater Philadelphia area.</p>
+      <div class="county-pills">
+        <span>Montgomery County</span>
+        <span>Chester County</span>
+        <span>Delaware County</span>
+        <span>Bucks County</span>
+      </div>
+      <p class="areas-towns">Including Pottstown, Phoenixville, Royersford, King of Prussia, Norristown, West Chester &amp; surrounding towns.</p>
+      <p class="areas-note">Don&rsquo;t see your town? <a href="sms:6083975412">Text us</a> &mdash; we may still be able to help.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -119,6 +199,38 @@
   <p class="footer-copy">&copy; 2026 Roc's Stone Repairs</p>
 </footer>
 
+  <a class="fab-text" href="sms:6083975412">Text Us Photos</a>
   <script src="assets/menu.js" defer></script>
+  <script>
+  (function () {
+    function initSlider(slider) {
+      var beforeWrap = slider.querySelector('.ba-before-wrap');
+      var beforeImg = slider.querySelector('.ba-before');
+      var handle = slider.querySelector('.ba-handle');
+      if (!beforeWrap || !beforeImg || !handle) return;
+      function sizeBefore() { beforeImg.style.width = slider.clientWidth + 'px'; }
+      sizeBefore();
+      window.addEventListener('resize', sizeBefore);
+      function setPos(clientX) {
+        var r = slider.getBoundingClientRect();
+        var pct = Math.max(2, Math.min(98, ((clientX - r.left) / r.width) * 100));
+        beforeWrap.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      }
+      slider.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        setPos(e.clientX);
+        var move = function (ev) { setPos(ev.clientX); };
+        var up = function () {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+      });
+    }
+    document.querySelectorAll('.ba-slider').forEach(initSlider);
+  })();
+  </script>
 </body>
 </html>

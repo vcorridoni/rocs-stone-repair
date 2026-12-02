@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body class="page-marble">
 
@@ -40,16 +40,45 @@
 
   <section class="card">
     <h2>Before &amp; After's</h2>
-    <div class="pair-grid">
-      <figure><img src="assets/gal-ba-oven-before.jpg" alt="Stone oven surround before"><figcaption>Before</figcaption></figure>
-      <figure><img src="assets/gal-ba-oven-after.jpg" alt="Stone oven surround after"><figcaption>After</figcaption></figure>
-      <figure><img src="assets/gal-ba-seam-before.jpg" alt="Marble countertop seam before repair"><figcaption>Before</figcaption></figure>
-      <figure><img src="assets/gal-ba-seam-after.jpg" alt="Marble countertop seam after repair"><figcaption>After</figcaption></figure>
-      <figure><img src="assets/gal-ba-sink-before.jpg" alt="Stainless steel sink before replacement"><figcaption>Before</figcaption></figure>
-      <figure><img src="assets/gal-ba-sink-after.jpg" alt="Black sink after replacement"><figcaption>After</figcaption></figure>
-      <figure><img src="assets/gal-ba-granite-before.jpg" alt="Granite countertop seam before repair"><figcaption>Before</figcaption></figure>
-      <figure><img src="assets/gal-ba-granite-after.jpg" alt="Granite countertop seam after repair"><figcaption>After</figcaption></figure>
+    <div class="ba-grid">
+      <div class="ba-slider ba-slider--gallery">
+        <img class="ba-after" src="assets/gal-ba-oven-after.jpg" alt="Stone oven surround after">
+        <div class="ba-before-wrap">
+          <img class="ba-before" src="assets/gal-ba-oven-before.jpg" alt="Stone oven surround before">
+        </div>
+        <div class="ba-handle"><span>&#8249; &#8250;</span></div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+      </div>
+      <div class="ba-slider ba-slider--gallery">
+        <img class="ba-after" src="assets/gal-ba-seam-after.jpg" alt="Marble countertop seam after repair">
+        <div class="ba-before-wrap">
+          <img class="ba-before" src="assets/gal-ba-seam-before.jpg" alt="Marble countertop seam before repair">
+        </div>
+        <div class="ba-handle"><span>&#8249; &#8250;</span></div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+      </div>
+      <div class="ba-slider ba-slider--gallery">
+        <img class="ba-after" src="assets/gal-ba-sink-after.jpg" alt="Black sink after replacement">
+        <div class="ba-before-wrap">
+          <img class="ba-before" src="assets/gal-ba-sink-before.jpg" alt="Stainless steel sink before replacement">
+        </div>
+        <div class="ba-handle"><span>&#8249; &#8250;</span></div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+      </div>
+      <div class="ba-slider ba-slider--gallery">
+        <img class="ba-after" src="assets/gal-ba-granite-after.jpg" alt="Granite countertop seam after repair">
+        <div class="ba-before-wrap">
+          <img class="ba-before" src="assets/gal-ba-granite-before.jpg" alt="Granite countertop seam before repair">
+        </div>
+        <div class="ba-handle"><span>&#8249; &#8250;</span></div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+      </div>
     </div>
+    <p class="ba-caption">Drag any slider to compare before and after.</p>
   </section>
 
   <section class="card">
@@ -111,6 +140,77 @@
   <p class="footer-copy">&copy; 2026 Roc's Stone Repairs</p>
 </footer>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
   <script src="assets/menu.js" defer></script>
+  <script>
+  (function () {
+    function initSlider(slider) {
+      var beforeWrap = slider.querySelector('.ba-before-wrap');
+      var beforeImg = slider.querySelector('.ba-before');
+      var handle = slider.querySelector('.ba-handle');
+      if (!beforeWrap || !beforeImg || !handle) return;
+      function sizeBefore() { beforeImg.style.width = slider.clientWidth + 'px'; }
+      sizeBefore();
+      window.addEventListener('resize', sizeBefore);
+      function setPos(clientX) {
+        var r = slider.getBoundingClientRect();
+        var pct = Math.max(2, Math.min(98, ((clientX - r.left) / r.width) * 100));
+        beforeWrap.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      }
+      slider.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        setPos(e.clientX);
+        var move = function (ev) { setPos(ev.clientX); };
+        var up = function () {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+      });
+    }
+    document.querySelectorAll('.ba-slider').forEach(initSlider);
+  })();
+  </script>
+  <script>
+  (function () {
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxCaption = document.getElementById('lightboxCaption');
+    var lightboxClose = document.getElementById('lightboxClose');
+    if (!lightbox) return;
+    function openLightbox(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || '';
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      lightboxCaption.textContent = cap ? cap.textContent : (img.alt || '');
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.gallery-grid img, .pair-grid img').forEach(function (img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function () { openLightbox(img); });
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  })();
+  </script>
 </body>
 </html>
