@@ -98,13 +98,6 @@ body.page-home .topbar {
 .btn:hover { background: #222222; }
 .btn-lg { font-size: 20px; padding: 16px 34px; }
 
-.page-actions {
-  /* Inner pages: Call/Email buttons sit below the (transparent) header,
-     directly on the marble — no white box behind them. */
-  display: flex;
-  gap: 12px;
-  padding: 18px 24px 0;
-}
 body.page-marble .topbar {
   /* Inner pages: no white banner — the header is transparent like the
      Home Page, so the marble shows through fully. */
@@ -319,9 +312,13 @@ body.page-marble .topbar {
 
 /* ---------- Inner pages: full-page marble ---------- */
 body.page-marble {
-  /* Inner pages: the marble scrolls with the page — the staying-put
-     (fixed) effect is only on the Home Page, per Vinny. */
-  background: url('assets/carrara-marble.png') center top / cover no-repeat, #f2f2f2;
+  /* Inner pages: the marble stays put (fixed), sized to the viewport —
+     same as the Home Page. When it scrolled, `cover` stretched the image
+     to the full page height, so long pages (Services, Gallery, Reviews)
+     looked white-washed while the short Contact page showed the marble
+     boldly. Fixed keeps every inner page looking like Contact. */
+  background: url('assets/carrara-marble.png') center top / cover no-repeat fixed, #f2f2f2;
+  background-attachment: fixed;
 }
 .page-wrap {
   max-width: 1100px;
@@ -521,6 +518,18 @@ body.page-marble {
     z-index: -1;
     pointer-events: none;
     background: url('assets/luigi-marble-background.png') center top / cover no-repeat;
+  }
+  /* Inner pages on phones: same fixed-marble layer as Home, so the
+     Carrara marble stays put and reads like Contact instead of
+     stretching down the long page. */
+  body.page-marble { background: #f2f2f2; }
+  body.page-marble::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('assets/carrara-marble.png') center top / cover no-repeat;
   }
   .topbar { padding: 10px 14px; gap: 10px; }
   .topbar .site-title { font-size: 21px; }
