@@ -8,3 +8,14 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 });
+
+// Sticky header: once you scroll, the header turns frosted glass so it
+// stays readable over the page content. At the very top (Home) it stays
+// transparent over the marble.
+(function () {
+  function onScroll() {
+    document.body.classList.toggle('scrolled', window.scrollY > 10);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();

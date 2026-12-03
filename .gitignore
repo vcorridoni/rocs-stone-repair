@@ -1,0 +1,8 @@
+# Preview / intermediate image work — never publish these.
+# (Declined slider previews, sink-shadow cleanup passes, and the
+# clean-0 backup of the sink slider. The live slider images are
+# svc-sink-slider-after.jpg / svc-sink-slider-before.jpg, which stay tracked.)
+assets/media-generation-*
+assets/svc-crack-slider-*
+assets/svc-restoration-slider-*
+assets/svc-sink-slider-*-clean0.jpg
