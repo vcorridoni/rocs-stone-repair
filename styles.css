@@ -59,12 +59,37 @@ body.page-home .topbar {
    is for Safari (iPhones). At the very top (Home) the header stays
    transparent over the marble. */
 body.scrolled .topbar {
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  backdrop-filter: blur(20px) saturate(1.8);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 24px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 32px rgba(0, 0, 0, 0.08);
 }
+/* When a black/dark section (like the footer) scrolls underneath the
+   frosted header, the header flips to dark glass and its words, logo,
+   hamburger lines, and buttons flip to white so they stay readable.
+   menu.js adds .header-dark while dark content is under the header. */
+.topbar, .topbar .site-title a, .mainnav a, .topbar .btn,
+.menu-toggle span, .topbar-logo img {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, filter 0.3s ease;
+}
+body.header-dark .topbar {
+  background: rgba(20, 20, 20, 0.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 32px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+body.header-dark .topbar .site-title a,
+body.header-dark .mainnav a { color: #ffffff; }
+body.header-dark .menu-toggle span { background: #ffffff; }
+body.header-dark .topbar .btn { background: #ffffff; color: #000000; }
+body.header-dark .topbar .btn:hover { background: #e6e6e6; }
+body.header-dark .topbar-logo img { filter: invert(1); }
+body.header-dark .mainnav.open { background: rgba(10, 10, 10, 0.55); }
+body.header-dark .mainnav.open a { border-bottom-color: rgba(255, 255, 255, 0.25); }
 .topbar-left {
   display: flex;
   flex-direction: column;
