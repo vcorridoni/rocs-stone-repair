@@ -571,7 +571,8 @@ body.page-marble {
     pointer-events: none;
     background: url('assets/carrara-marble.png') center top / cover no-repeat;
   }
-  .topbar { padding: 10px 14px; gap: 10px; }
+  .topbar { padding: 6px 14px; gap: 10px; align-items: center; }
+  .topbar-left { gap: 6px; }
   .topbar .site-title { font-size: 21px; }
   .topbar-logo, .topbar-logo img { height: 42px; }
   .menu-toggle { display: flex; order: 1; }
@@ -594,6 +595,7 @@ body.page-marble {
   .mainnav.open a { font-size: 17px; padding: 13px 4px; text-align: right; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
   .mainnav.open a:last-child { border-bottom: none; }
   .btn { font-size: 15px; padding: 11px 18px; }
+  .topbar .btn { font-size: 14px; padding: 8px 16px; border-radius: 7px; }
   .btn-lg { font-size: 18px; padding: 14px 26px; }
   .hero { padding: 12px 14px 36px; }
   .hero-inner { gap: 22px; }
