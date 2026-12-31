@@ -112,9 +112,9 @@ body.header-dark .mainnav.open a { border-bottom-color: rgba(255, 255, 255, 0.25
   .topbar .site-title { font-size: 25px; line-height: 1; }
   .btn-row { gap: 10px; }
   .topbar .btn {
-    padding: 7px 0;
+    padding: 11px 0;
     font-size: 17px;
-    min-width: 118px;
+    min-width: 100px;
     text-align: center;
   }
   .mainnav { padding-top: 0; align-self: center; gap: 26px; }
