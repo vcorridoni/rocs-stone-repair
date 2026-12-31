@@ -108,7 +108,23 @@ body.header-dark .mainnav.open a { border-bottom-color: rgba(255, 255, 255, 0.25
     gap: 24px;
   }
   .topbar-brand { gap: 14px; }
-  .topbar-logo, .topbar-logo img { height: 46px; }
+  /* Crop the logo file's invisible padding in the header only, so the
+     visible emblem aligns with the page edge and the title. The hero
+     logo file itself is untouched. */
+  .topbar .topbar-logo {
+    height: 46px;
+    width: 61px;
+    overflow: hidden;
+    position: relative;
+  }
+  .topbar .topbar-logo img {
+    height: 72px;
+    width: auto;
+    max-width: none;
+    position: absolute;
+    left: -13px;
+    top: -12px;
+  }
   .topbar .site-title { font-size: 25px; line-height: 1; }
   .btn-row { gap: 10px; }
   .topbar .btn {
