@@ -101,14 +101,24 @@ body.header-dark .mainnav.open a { border-bottom-color: rgba(255, 255, 255, 0.25
    aligned row so the sticky header stays slim. Phones keep the
    stacked layout below. */
 @media (min-width: 641px) {
-  .topbar { align-items: center; }
+  .topbar { align-items: center; padding: 8px 28px; }
   .topbar-left {
     flex-direction: row;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
   }
-  .topbar .btn { padding: 7px 18px; font-size: 17px; }
-  .mainnav { padding-top: 0; align-self: center; }
+  .topbar-brand { gap: 14px; }
+  .topbar-logo, .topbar-logo img { height: 46px; }
+  .topbar .site-title { font-size: 25px; line-height: 1; }
+  .btn-row { gap: 10px; }
+  .topbar .btn {
+    padding: 7px 0;
+    font-size: 17px;
+    min-width: 118px;
+    text-align: center;
+  }
+  .mainnav { padding-top: 0; align-self: center; gap: 26px; }
+  .mainnav a { font-size: 17px; line-height: 1; }
 }
 .topbar-brand {
   display: flex;
